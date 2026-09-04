@@ -87,8 +87,8 @@ public class HandleCallbacks {
         applyModifier(player.getAttribute(Attributes.SAFE_FALL_DISTANCE), FALL_MODIFIER_ID, profile.fallDistance());
         applyModifier(player.getAttribute(Attributes.KNOCKBACK_RESISTANCE), KNOCKBACK_RESISTANCE_MODIFIER_ID,
                 profile.knockBackResistance());
-        float newMaxHeath = player.getMaxHealth();
-        player.setHealth(newMaxHeath * healthPercentage);
+        float newMaxHealth = player.getMaxHealth();
+        player.setHealth(newMaxHealth * healthPercentage);
         ScaleProfileCache.put(player.getUUID(),
                 new ScaleProfileCache.AppliedProfileState(scale, maxScale, configSignature));
     }
