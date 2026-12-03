@@ -8,8 +8,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
-
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 /**
  * Registers and processes the keybind that opens the {@link ScaleScreen}.
@@ -56,7 +55,7 @@ public final class ScaleKeybind {
      * Must be called during client initialisation, before the first client tick.
      */
     public static void register() {
-        openScreenKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(BINDING_KEY, GLFW.GLFW_KEY_K, CATEGORY));
+        openScreenKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(BINDING_KEY, InputConstants.KEY_K, CATEGORY));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             // consumeClick() returns true once per physical key press, preventing

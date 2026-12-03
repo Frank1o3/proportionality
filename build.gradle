@@ -6,21 +6,10 @@ plugins {
 version = project.mod_version
 group = project.maven_group
 
-def isGithubActions = System.getenv("GITHUB_ACTIONS") == "true"
-
-def reposiliteHost = isGithubActions
-    ? "https://repo-frank1o3.duckdns.org"
-    : "http://cachyos-server:8080"
-
 repositories {
     mavenLocal()
     mavenCentral()
-
-    maven {
-        name = "Reposilite"
-        url = uri("${reposiliteHost}/frank1o3")
-        allowInsecureProtocol = !isGithubActions
-    }
+    maven { url = "https://frank1o3.github.io/franklylib/" }
 }
 
 loom {
@@ -37,7 +26,9 @@ loom {
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    implementation "com.frank1o3.franklylib:franklylib:${project.franklylib_version}"
+    implementation("com.frank1o3.franklylib:franklylib:${project.franklylib_version}") {
+        exclude group: "net.fabricmc.fabric-api", module: "fabric-api"
+    }
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
 
