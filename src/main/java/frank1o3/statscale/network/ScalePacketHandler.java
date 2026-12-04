@@ -44,7 +44,7 @@ import net.minecraft.world.entity.ai.attributes.RangedAttribute;
  */
 public final class ScalePacketHandler {
 
-    private static final long MIN_REQUEST_INTERVAL_MS = 100;
+    private static final long MIN_REQUEST_INTERVAL_NANOS = 100_000_000L;
     private static final Map<UUID, Long> LAST_REQUEST_TIME = new ConcurrentHashMap<>();
 
     /**
@@ -118,10 +118,12 @@ public final class ScalePacketHandler {
 
         double requested = payload.scale();
 
-        // Rate-limit: ignore requests that arrive faster than MIN_REQUEST_INTERVAL_MS.
-        long now = System.currentTimeMillis();
+        // Rate-limit: ignore requests that arrive faster than 100 ms.
+        long now = System.nanoTime();
         Long lastRequest = LAST_REQUEST_TIME.get(player.getUUID());
-        if (lastRequest != null && (now - lastRequest) < MIN_REQUEST_INTERVAL_MS) {
+        if (lastRequest != null && (now - lastRequest) < MIN_REQUEST_INTERVAL_NANOS) {
+            ServerPlayNetworking.send(player,
+                    new ScaleSyncPayload(storage.getScale(player.getUUID()), effectiveMax));
             return;
         }
         LAST_REQUEST_TIME.put(player.getUUID(), now);
