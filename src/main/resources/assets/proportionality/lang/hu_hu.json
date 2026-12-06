@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "Alkalmaz",
     "gui.proportionality.admin.frozen": "Fagyasztva",
     "gui.proportionality.admin.unfrozen": "Feloldva",
-    "gui.done": "Kész"
+    "gui.done": "Kész",
+    "gui.proportionality.scale.tooltip": "A karakter méretét a normál mérethez igazítja."
 }

@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "Terapkan",
     "gui.proportionality.admin.frozen": "Dibekukan",
     "gui.proportionality.admin.unfrozen": "Tidak Dibekukan",
-    "gui.done": "Selesai"
+    "gui.done": "Selesai",
+    "gui.proportionality.scale.tooltip": "Mengatur ukuran karakter relatif terhadap ukuran normal."
 }

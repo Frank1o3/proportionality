@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "Lietot",
     "gui.proportionality.admin.frozen": "Iesaldēts",
     "gui.proportionality.admin.unfrozen": "Atkausēts",
-    "gui.done": "Gatavs"
+    "gui.done": "Gatavs",
+    "gui.proportionality.scale.tooltip": "Pielāgo tēla izmēru attiecībā pret parasto izmēru."
 }

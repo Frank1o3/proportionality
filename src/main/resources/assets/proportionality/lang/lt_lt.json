@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "Taikyti",
     "gui.proportionality.admin.frozen": "Užšaldytas",
     "gui.proportionality.admin.unfrozen": "Atšaldytas",
-    "gui.done": "Atlikta"
+    "gui.done": "Atlikta",
+    "gui.proportionality.scale.tooltip": "Keičia veikėjo dydį, palyginti su įprastu dydžiu."
 }

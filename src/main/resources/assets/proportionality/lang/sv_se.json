@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "Verkställ",
     "gui.proportionality.admin.frozen": "Fryst",
     "gui.proportionality.admin.unfrozen": "Upptinad",
-    "gui.done": "Klar"
+    "gui.done": "Klar",
+    "gui.proportionality.scale.tooltip": "Justerar figurens storlek i förhållande till normal storlek."
 }

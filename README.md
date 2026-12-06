@@ -15,7 +15,7 @@ Proportionality lets players change their size while adjusting selected attribut
 - Fabric Loader 0.20.1 or newer
 - Fabric API
 - Java 25 or newer
-- [FranklyLib](https://modrinth.com/mod/franklylib) ([GitHub releases](https://github.com/Frank1o3/franklylib/releases))
+- [FranklyLib 1.2.11 or newer](https://modrinth.com/mod/franklylib) ([GitHub releases](https://github.com/Frank1o3/franklylib/releases))
 
 ## Installation
 

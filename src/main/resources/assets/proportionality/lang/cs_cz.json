@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "Použít",
     "gui.proportionality.admin.frozen": "Zmrazen",
     "gui.proportionality.admin.unfrozen": "Odmrazen",
-    "gui.done": "Hotovo"
+    "gui.done": "Hotovo",
+    "gui.proportionality.scale.tooltip": "Upravuje velikost hráče vzhledem k normální velikosti."
 }

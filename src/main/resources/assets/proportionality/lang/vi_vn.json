@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "Áp dụng",
     "gui.proportionality.admin.frozen": "Đã đóng băng",
     "gui.proportionality.admin.unfrozen": "Đã hủy đóng băng",
-    "gui.done": "Xong"
+    "gui.done": "Xong",
+    "gui.proportionality.scale.tooltip": "Điều chỉnh kích thước nhân vật so với kích thước bình thường."
 }

@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "Aplică",
     "gui.proportionality.admin.frozen": "Înghețat",
     "gui.proportionality.admin.unfrozen": "Dezghețat",
-    "gui.done": "Gata"
+    "gui.done": "Gata",
+    "gui.proportionality.scale.tooltip": "Ajustează dimensiunea personajului în raport cu cea normală."
 }

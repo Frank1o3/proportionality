@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "Εφαρμογή",
     "gui.proportionality.admin.frozen": "Παγωμένος",
     "gui.proportionality.admin.unfrozen": "Ξεπαγωμένος",
-    "gui.done": "Τέλος"
+    "gui.done": "Τέλος",
+    "gui.proportionality.scale.tooltip": "Προσαρμόζει το μέγεθος του παίκτη σε σχέση με το κανονικό."
 }

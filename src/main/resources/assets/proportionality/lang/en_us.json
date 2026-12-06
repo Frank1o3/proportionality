@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "Apply",
     "gui.proportionality.admin.frozen": "Frozen",
     "gui.proportionality.admin.unfrozen": "Unfrozen",
-    "gui.done": "Done"
+    "gui.done": "Done",
+    "gui.proportionality.scale.tooltip": "Adjusts a character’s size relative to normal."
 }

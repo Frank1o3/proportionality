@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "החל",
     "gui.proportionality.admin.frozen": "מוקפא",
     "gui.proportionality.admin.unfrozen": "לא מוקפא",
-    "gui.done": "סיום"
+    "gui.done": "סיום",
+    "gui.proportionality.scale.tooltip": "מתאים את גודל הדמות ביחס לגודל הרגיל."
 }

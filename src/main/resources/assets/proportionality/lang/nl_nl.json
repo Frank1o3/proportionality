@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "Toepassen",
     "gui.proportionality.admin.frozen": "Bevroren",
     "gui.proportionality.admin.unfrozen": "Niet bevroren",
-    "gui.done": "Klaar"
+    "gui.done": "Klaar",
+    "gui.proportionality.scale.tooltip": "Past de grootte van het personage aan ten opzichte van normaal."
 }

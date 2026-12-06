@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "Anvend",
     "gui.proportionality.admin.frozen": "Frosset",
     "gui.proportionality.admin.unfrozen": "Optøet",
-    "gui.done": "Udført"
+    "gui.done": "Udført",
+    "gui.proportionality.scale.tooltip": "Justerer spillerens størrelse i forhold til normal størrelse."
 }

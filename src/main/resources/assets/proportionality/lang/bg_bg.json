@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "Прилагане",
     "gui.proportionality.admin.frozen": "Замразен",
     "gui.proportionality.admin.unfrozen": "Размразен",
-    "gui.done": "Готово"
+    "gui.done": "Готово",
+    "gui.proportionality.scale.tooltip": "Променя размера на играча спрямо нормалния."
 }

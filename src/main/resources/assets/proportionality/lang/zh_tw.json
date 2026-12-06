@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "套用",
     "gui.proportionality.admin.frozen": "已凍結",
     "gui.proportionality.admin.unfrozen": "已解除凍結",
-    "gui.done": "完成"
+    "gui.done": "完成",
+    "gui.proportionality.scale.tooltip": "調整角色相對於預設大小的尺寸。"
 }

@@ -6,6 +6,7 @@ import com.frank1o3.franklylib.client.gui.FranklySlider;
 import com.frank1o3.franklylib.client.gui.FranklyTabBar;
 import com.frank1o3.franklylib.client.gui.FranklyTextBox;
 import com.frank1o3.franklylib.client.gui.style.FranklyUiStyle;
+import frank1o3.statscale.client.gui.PlayerSuggestionList;
 import frank1o3.statscale.client.AdminScaleClientState;
 import frank1o3.statscale.client.ScaleClientState;
 import frank1o3.statscale.client.network.ClientScaleNetwork;
@@ -63,7 +64,6 @@ public class ScaleScreen extends BaseFranklyScreen {
     private static final int BUTTONS_TOP_OFFSET = 10;
     private static final int TAB_BAR_HEIGHT = 18;
     private static final int MAX_SUGGESTIONS = 5;
-    private static final int SUGGESTION_ROW_HEIGHT = 14;
     private static final Identifier PANEL_STYLE = Identifier.fromNamespaceAndPath("proportionality", "scale_studio");
     private static final Identifier CONTROL_STYLE = Identifier.fromNamespaceAndPath("proportionality", "control");
     private static final Identifier ACCENT_STYLE = Identifier.fromNamespaceAndPath("proportionality", "accent");
@@ -85,6 +85,7 @@ public class ScaleScreen extends BaseFranklyScreen {
 
     // Admin tab
     private FranklyTextBox adminNameBox;
+    private @Nullable PlayerSuggestionList suggestionList;
     private @Nullable FranklySlider adminSlider;
     private @Nullable FranklyButton freezeToggle;
     private boolean frozen;
@@ -129,6 +130,8 @@ public class ScaleScreen extends BaseFranklyScreen {
 
     private void rebuildContent() {
         clearWidgets();
+        suggestionList = null;
+        adminNameBox = null;
         buildTabBar();
         buildSectionWidgets();
     }
@@ -182,6 +185,7 @@ public class ScaleScreen extends BaseFranklyScreen {
                 .step(scaleStep)
                 .initialValue(ScaleClientState.getCurrentScale())
                 .label(Component.translatable("gui.proportionality.scale.label"))
+                .tooltip(Component.translatable("gui.proportionality.scale.tooltip"))
                 .formatter(v -> Component.literal(String.format("%.1fx", v)))
                 .onValueCommitted(v -> ClientScaleNetwork.sendScaleRequest(v.floatValue()))
                 .style(CONTROL_STYLE)
@@ -221,6 +225,7 @@ public class ScaleScreen extends BaseFranklyScreen {
     private void buildAdminWidgets() {
         int cx = width / 2;
         int top = contentTop();
+        suggestions = List.of();
 
         adminNameBox = FranklyTextBox.builder()
                 .bounds(cx - 90, top, 140, 18)
@@ -229,12 +234,20 @@ public class ScaleScreen extends BaseFranklyScreen {
                 .build();
         addRenderableWidget(adminNameBox);
 
+        suggestionList = new PlayerSuggestionList(cx - 90, top + 19, 140, CONTROL_STYLE, playerName -> {
+            adminNameBox.setValue(playerName);
+            suggestions = List.of();
+            refreshSuggestionList();
+        });
+        addRenderableWidget(suggestionList);
+
         addRenderableWidget(FranklyButton.builder()
                 .bounds(cx + 54, top, 60, 18)
                 .message(Component.translatable("gui.proportionality.admin.lookup"))
                 .onPress(btn -> {
                     ClientScaleNetwork.sendAdminQuery(adminNameBox.getValue());
                     suggestions = List.of();
+                    refreshSuggestionList();
                 })
                 .style(CONTROL_STYLE)
                 .animation(HOVER_ANIMATION)
@@ -255,6 +268,7 @@ public class ScaleScreen extends BaseFranklyScreen {
                 .step(0.1)
                 .initialValue(result.scale())
                 .label(Component.literal(result.name()))
+                .tooltip(Component.translatable("gui.proportionality.scale.tooltip"))
                 .formatter(v -> Component.literal(String.format("%.1fx", v)))
                 .style(CONTROL_STYLE)
                 .animation(HOVER_ANIMATION)
@@ -289,6 +303,7 @@ public class ScaleScreen extends BaseFranklyScreen {
     private void updateSuggestions(String text) {
         if (text.isBlank() || minecraft == null || minecraft.getConnection() == null) {
             suggestions = List.of();
+            refreshSuggestionList();
             return;
         }
         String lower = text.toLowerCase(Locale.ROOT);
@@ -298,6 +313,14 @@ public class ScaleScreen extends BaseFranklyScreen {
                 .sorted()
                 .limit(MAX_SUGGESTIONS)
                 .collect(Collectors.toList());
+        refreshSuggestionList();
+    }
+
+    private void refreshSuggestionList() {
+        if (suggestionList != null) {
+            suggestionList.setSuggestions(adminNameBox != null && adminNameBox.isFocused()
+                    ? suggestions : List.of());
+        }
     }
 
     private Component frozenLabel() {
@@ -318,43 +341,18 @@ public class ScaleScreen extends BaseFranklyScreen {
         if (currentSection != Section.ADMIN || adminNameBox == null) {
             return;
         }
-        if (!suggestions.isEmpty() && adminNameBox.isFocused()) {
-            int rowX = adminNameBox.getX();
-            int rowY = adminNameBox.getY() + adminNameBox.getHeight() + 1;
-            int rowWidth = adminNameBox.getWidth();
-
-            for (int i = 0; i < suggestions.size(); i++) {
-                int y = rowY + i * SUGGESTION_ROW_HEIGHT;
-                boolean hovered = mouseX >= rowX && mouseX <= rowX + rowWidth
-                        && mouseY >= y && mouseY <= y + SUGGESTION_ROW_HEIGHT;
-                graphics.fill(rowX, y, rowX + rowWidth, y + SUGGESTION_ROW_HEIGHT, hovered ? 0xCC_444466 : 0xCC_1A1A2E);
-                graphics.text(font, Component.literal(suggestions.get(i).getProfile().name()),
-                        rowX + 3, y + 3, 0xFF_FFFFFF, false);
-            }
-        }
     }
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (currentSection == Section.ADMIN && adminNameBox != null
-                && !suggestions.isEmpty() && adminNameBox.isFocused()) {
-            double mouseX = event.x();
-            double mouseY = event.y();
-            int rowX = adminNameBox.getX();
-            int rowY = adminNameBox.getY() + adminNameBox.getHeight() + 1;
-            int rowWidth = adminNameBox.getWidth();
-
-            for (int i = 0; i < suggestions.size(); i++) {
-                int y = rowY + i * SUGGESTION_ROW_HEIGHT;
-                if (mouseX >= rowX && mouseX <= rowX + rowWidth && mouseY >= y && mouseY <= y + SUGGESTION_ROW_HEIGHT) {
-                    adminNameBox.setValue(suggestions.get(i).getProfile().name());
-                    suggestions = List.of();
-                    return true;
-                }
-            }
+        double mouseX = event.x();
+        double mouseY = event.y();
+        if (currentSection == Section.ADMIN && adminNameBox != null && suggestionList != null
+                && suggestionList.visible && !suggestionList.isMouseOver(event.x(), event.y())) {
             // Click was outside the suggestion list — dismiss it.
             if (!adminNameBox.isMouseOver(mouseX, mouseY)) {
                 suggestions = List.of();
+                refreshSuggestionList();
             }
         }
         return super.mouseClicked(event, doubleClick);

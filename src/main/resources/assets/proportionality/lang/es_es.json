@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "Aplicar",
     "gui.proportionality.admin.frozen": "Congelado",
     "gui.proportionality.admin.unfrozen": "Descongelado",
-    "gui.done": "Hecho"
+    "gui.done": "Hecho",
+    "gui.proportionality.scale.tooltip": "Ajusta el tamaño del personaje respecto al normal."
 }

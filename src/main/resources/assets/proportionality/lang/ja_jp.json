@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "適用",
     "gui.proportionality.admin.frozen": "凍結",
     "gui.proportionality.admin.unfrozen": "凍結解除",
-    "gui.done": "完了"
+    "gui.done": "完了",
+    "gui.proportionality.scale.tooltip": "キャラクターのサイズを通常の大きさに対して調整します。"
 }

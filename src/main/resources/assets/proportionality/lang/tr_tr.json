@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "Uygula",
     "gui.proportionality.admin.frozen": "Dondurulmuş",
     "gui.proportionality.admin.unfrozen": "Dondurulmamış",
-    "gui.done": "Tamam"
+    "gui.done": "Tamam",
+    "gui.proportionality.scale.tooltip": "Karakterin boyutunu normal boyuta göre ayarlar."
 }

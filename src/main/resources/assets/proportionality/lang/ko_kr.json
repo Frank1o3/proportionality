@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "적용",
     "gui.proportionality.admin.frozen": "동결됨",
     "gui.proportionality.admin.unfrozen": "동결 해제됨",
-    "gui.done": "완료"
+    "gui.done": "완료",
+    "gui.proportionality.scale.tooltip": "캐릭터 크기를 기본 크기에 맞춰 조정합니다."
 }

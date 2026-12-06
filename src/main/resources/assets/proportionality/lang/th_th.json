@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "นำไปใช้",
     "gui.proportionality.admin.frozen": "ถูกแช่แข็ง",
     "gui.proportionality.admin.unfrozen": "ยกเลิกการแช่แข็ง",
-    "gui.done": "เสร็จสิ้น"
+    "gui.done": "เสร็จสิ้น",
+    "gui.proportionality.scale.tooltip": "ปรับขนาดตัวละครเมื่อเทียบกับขนาดปกติ"
 }

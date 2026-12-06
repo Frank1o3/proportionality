@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "Käytä",
     "gui.proportionality.admin.frozen": "Jäädytetty",
     "gui.proportionality.admin.unfrozen": "Ei jäädytetty",
-    "gui.done": "Valmis"
+    "gui.done": "Valmis",
+    "gui.proportionality.scale.tooltip": "Säätää hahmon kokoa suhteessa normaalikokoon."
 }

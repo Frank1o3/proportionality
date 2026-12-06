@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "Rakenda",
     "gui.proportionality.admin.frozen": "Külmutatud",
     "gui.proportionality.admin.unfrozen": "Külmutamata",
-    "gui.done": "Valmis"
+    "gui.done": "Valmis",
+    "gui.proportionality.scale.tooltip": "Muudab tegelase suurust tavasuurusega võrreldes."
 }

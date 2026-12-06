@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "Applica",
     "gui.proportionality.admin.frozen": "Bloccato",
     "gui.proportionality.admin.unfrozen": "Sbloccato",
-    "gui.done": "Fatto"
+    "gui.done": "Fatto",
+    "gui.proportionality.scale.tooltip": "Regola la dimensione del personaggio rispetto a quella normale."
 }

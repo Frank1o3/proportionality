@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "लागू करें",
     "gui.proportionality.admin.frozen": "जमा हुआ",
     "gui.proportionality.admin.unfrozen": "जमा हुआ नहीं",
-    "gui.done": "हो गया"
+    "gui.done": "हो गया",
+    "gui.proportionality.scale.tooltip": "खिलाड़ी के आकार को सामान्य आकार के अनुसार समायोजित करता है।"
 }

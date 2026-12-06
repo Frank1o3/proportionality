@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "Použiť",
     "gui.proportionality.admin.frozen": "Zmrazený",
     "gui.proportionality.admin.unfrozen": "Rozmrazený",
-    "gui.done": "Hotovo"
+    "gui.done": "Hotovo",
+    "gui.proportionality.scale.tooltip": "Upravuje veľkosť postavy vzhľadom na bežnú veľkosť."
 }

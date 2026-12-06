@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "Primijeni",
     "gui.proportionality.admin.frozen": "Zamrznut",
     "gui.proportionality.admin.unfrozen": "Odmrznut",
-    "gui.done": "Gotovo"
+    "gui.done": "Gotovo",
+    "gui.proportionality.scale.tooltip": "Prilagođava veličinu lika u odnosu na uobičajenu veličinu."
 }

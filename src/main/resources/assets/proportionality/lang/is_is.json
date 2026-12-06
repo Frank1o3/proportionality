@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "Nota",
     "gui.proportionality.admin.frozen": "Frystur",
     "gui.proportionality.admin.unfrozen": "Ófrystur",
-    "gui.done": "Lokið"
+    "gui.done": "Lokið",
+    "gui.proportionality.scale.tooltip": "Stillir stærð persónunnar miðað við venjulega stærð."
 }

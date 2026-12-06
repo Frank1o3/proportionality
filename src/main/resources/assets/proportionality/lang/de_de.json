@@ -12,5 +12,6 @@
     "gui.proportionality.admin.apply": "Anwenden",
     "gui.proportionality.admin.frozen": "Eingefroren",
     "gui.proportionality.admin.unfrozen": "Aufgetaut",
-    "gui.done": "Fertig"
+    "gui.done": "Fertig",
+    "gui.proportionality.scale.tooltip": "Passt die Größe einer Spielfigur im Verhältnis zur Normalgröße an."
 }
