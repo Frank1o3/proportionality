@@ -32,6 +32,19 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
 
+// FranklyLib's distributable mod jar combines its common and client classes.
+// A composite project dependency exposes only the common Java component, so
+// add the local client output to the compile path as well when the sibling
+// source checkout is available.
+if (file('../franklylib/settings.gradle').exists()) {
+    dependencies {
+        compileOnly files('../franklylib/build/classes/java/client')
+    }
+    tasks.named('compileJava') {
+        dependsOn gradle.includedBuild('franklylib').task(':compileClientJava')
+    }
+}
+
 processResources {
 	def metadataProperties = [
 		version: project.version,

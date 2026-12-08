@@ -11,3 +11,13 @@ pluginManagement {
 
 // Should match your modid
 rootProject.name = 'proportionality'
+
+// Use the adjacent FranklyLib source checkout during local development so its
+// unpublished changes compile without waiting for Maven/GitHub publishing.
+if (file('../franklylib/settings.gradle').exists()) {
+	includeBuild('../franklylib') {
+		dependencySubstitution {
+			substitute(module('com.frank1o3.franklylib:franklylib')).using(project(':'))
+		}
+	}
+}
