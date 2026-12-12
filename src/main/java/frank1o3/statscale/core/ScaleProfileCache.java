@@ -48,6 +48,10 @@ public final class ScaleProfileCache {
         LAST_APPLIED_PROFILES.remove(playerId);
     }
 
+    public static void clear() {
+        LAST_APPLIED_PROFILES.clear();
+    }
+
     public record AppliedProfileState(double scale, double maxScale, String configSignature) {
     }
 }

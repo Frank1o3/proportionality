@@ -167,10 +167,13 @@ public class Proportionality implements ModInitializer {
             LOGGER.info("[Proportionality] SERVER_STOPPING fired.");
             if (storage != null) {
                 storage.save(); // unconditional — don't rely on the dirty flag during shutdown
+                storage.close();
+                storage = null;
                 LOGGER.info("[Proportionality] Scale storage flushed to disk.");
             } else {
                 LOGGER.warn("[Proportionality] Cannot save scale storage: storage is null!");
             }
+            ScaleProfileCache.clear();
             configHolder.flushAndClose();
         });
     }
