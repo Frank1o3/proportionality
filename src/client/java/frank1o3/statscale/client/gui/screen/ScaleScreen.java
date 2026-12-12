@@ -4,7 +4,7 @@ import com.frank1o3.franklylib.client.gui.BaseFranklyScreen;
 import com.frank1o3.franklylib.client.gui.FranklyButton;
 import com.frank1o3.franklylib.client.gui.FranklySlider;
 import com.frank1o3.franklylib.client.gui.FranklyTabBar;
-import com.frank1o3.franklylib.client.gui.FranklyTextBox;
+import com.frank1o3.franklylib.client.gui.FranklyInputBox;
 import com.frank1o3.franklylib.client.gui.style.FranklyUiStyle;
 import frank1o3.statscale.client.gui.PlayerSuggestionList;
 import frank1o3.statscale.client.AdminScaleClientState;
@@ -84,7 +84,7 @@ public class ScaleScreen extends BaseFranklyScreen {
     private FranklySlider slider;
 
     // Admin tab
-    private FranklyTextBox adminNameBox;
+    private FranklyInputBox adminNameBox;
     private @Nullable PlayerSuggestionList suggestionList;
     private @Nullable FranklySlider adminSlider;
     private @Nullable FranklyButton freezeToggle;
@@ -227,7 +227,7 @@ public class ScaleScreen extends BaseFranklyScreen {
         int top = contentTop();
         suggestions = List.of();
 
-        adminNameBox = FranklyTextBox.builder()
+        adminNameBox = FranklyInputBox.builder()
                 .bounds(cx - 90, top, 140, 18)
                 .onChanged(this::updateSuggestions)
                 .style(CONTROL_STYLE)
@@ -348,7 +348,7 @@ public class ScaleScreen extends BaseFranklyScreen {
         double mouseX = event.x();
         double mouseY = event.y();
         if (currentSection == Section.ADMIN && adminNameBox != null && suggestionList != null
-                && suggestionList.visible && !suggestionList.isMouseOver(event.x(), event.y())) {
+                && suggestionList.isVisible() && !suggestionList.isMouseOver(event.x(), event.y())) {
             // Click was outside the suggestion list — dismiss it.
             if (!adminNameBox.isMouseOver(mouseX, mouseY)) {
                 suggestions = List.of();

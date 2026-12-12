@@ -128,7 +128,7 @@ public final class ScalePacketHandler {
         }
         LAST_REQUEST_TIME.put(player.getUUID(), now);
 
-        double clamped = Mth.clamp(requested, minScale, effectiveMax);
+        double clamped = Math.clamp(requested, minScale, effectiveMax);
 
         HandleCallbacks.applyScaleProfile(player, clamped, effectiveMax, config);
         storage.setScale(player.getUUID(), clamped); // guaranteed to succeed; already checked frozen above
@@ -161,7 +161,7 @@ public final class ScalePacketHandler {
             double minScale, double maxScale) {
         ScaleStorage.PlayerScaleData saved = storage.touch(player.getUUID());
         double effectiveMax = resolveEffectiveMax(player, minScale, maxScale, config);
-        double clampedScale = Mth.clamp(saved.scale(), minScale, effectiveMax);
+        double clampedScale = Math.clamp(saved.scale(), minScale, effectiveMax);
 
         // Re-apply on login so attributes are correct even after a server restart.
         HandleCallbacks.applyScaleProfile(player, clampedScale, effectiveMax, config);
@@ -300,7 +300,7 @@ public final class ScalePacketHandler {
         double effectiveMax = target != null
                 ? resolveEffectiveMax(target, minScale, maxScale, config)
                 : resolveConfiguredMax(minScale, maxScale, config);
-        double clamped = Mth.clamp(payload.scale(), minScale, effectiveMax);
+        double clamped = Math.clamp(payload.scale(), minScale, effectiveMax);
 
         storage.adminSetScale(payload.target(), clamped, payload.frozen());
 

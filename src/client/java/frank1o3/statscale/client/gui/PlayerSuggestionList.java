@@ -63,10 +63,13 @@ public final class PlayerSuggestionList extends AbstractWidget implements Frankl
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         if (!visible || suggestions.isEmpty()) {
             return;
         }
+        Minecraft minecraft = Minecraft.getInstance();
+        double mouseX = minecraft.mouseHandler.getScaledXPos(minecraft.getWindow());
+        double mouseY = minecraft.mouseHandler.getScaledYPos(minecraft.getWindow());
         FranklyUiStyle uiStyle = FranklyUiStyles.resolve(style, FranklyUiStyle.DEFAULT);
         boolean hovered = FranklyInputPriority.isHovered(this, isHovered());
         graphics.enableScissor(getX(), getY(), getRight(), getBottom());
