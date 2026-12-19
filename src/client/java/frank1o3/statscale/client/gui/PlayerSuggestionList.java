@@ -70,8 +70,11 @@ public final class PlayerSuggestionList extends AbstractWidget implements Frankl
         Minecraft minecraft = Minecraft.getInstance();
         double mouseX = minecraft.mouseHandler.getScaledXPos(minecraft.getWindow());
         double mouseY = minecraft.mouseHandler.getScaledYPos(minecraft.getWindow());
-        FranklyUiStyle uiStyle = FranklyUiStyles.resolve(style, FranklyUiStyle.DEFAULT);
         boolean hovered = FranklyInputPriority.isHovered(this, isHovered());
+        FranklyUiStyles.ComponentState state = FranklyUiStyles.ComponentState.interactionState(
+                active, hovered, isFocused());
+        FranklyUiStyle uiStyle = FranklyUiStyles.resolveComponent(style, "suggestion_list", null, state,
+                FranklyUiStyle.DEFAULT);
         graphics.enableScissor(getX(), getY(), getRight(), getBottom());
         for (int i = 0; i < suggestions.size(); i++) {
             int rowY = getY() + i * ROW_HEIGHT;

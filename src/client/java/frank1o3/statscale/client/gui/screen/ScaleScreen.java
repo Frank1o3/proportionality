@@ -66,7 +66,6 @@ public class ScaleScreen extends BaseFranklyScreen {
     private static final int MAX_SUGGESTIONS = 5;
     private static final Identifier PANEL_STYLE = Identifier.fromNamespaceAndPath("proportionality", "scale_studio");
     private static final Identifier CONTROL_STYLE = Identifier.fromNamespaceAndPath("proportionality", "control");
-    private static final Identifier ACCENT_STYLE = Identifier.fromNamespaceAndPath("proportionality", "accent");
     private static final Identifier HOVER_ANIMATION = Identifier.fromNamespaceAndPath("proportionality", "soft_lift");
 
     // -------------------------------------------------------------------------
@@ -96,7 +95,7 @@ public class ScaleScreen extends BaseFranklyScreen {
                 PANEL_WIDTH, resolveIsOp() ? PANEL_HEIGHT_WITH_TABS : PANEL_HEIGHT_BASE);
         this.isOp = resolveIsOp();
         this.scaleMin = ScaleClientState.getMinScale();
-        setUiStyle(PANEL_STYLE);
+        setUiStyle(PANEL_STYLE, "panel");
     }
 
     private static boolean resolveIsOp() {
@@ -202,7 +201,8 @@ public class ScaleScreen extends BaseFranklyScreen {
                 .bounds(doneX, buttonsY, BUTTON_WIDTH, BUTTON_HEIGHT)
                 .message(Component.translatable("gui.done"))
                 .onPress(btn -> onClose())
-                .style(ACCENT_STYLE)
+                .style(CONTROL_STYLE)
+                .variant("primary")
                 .animation(HOVER_ANIMATION)
                 .build());
 
@@ -295,7 +295,8 @@ public class ScaleScreen extends BaseFranklyScreen {
                         ClientScaleNetwork.sendAdminSet(result.target(), adminSlider.getValue(), frozen);
                     }
                 })
-                .style(ACCENT_STYLE)
+                .style(CONTROL_STYLE)
+                .variant("primary")
                 .animation(HOVER_ANIMATION)
                 .build());
     }

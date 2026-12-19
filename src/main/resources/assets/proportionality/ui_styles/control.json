@@ -1,1 +1,55 @@
-{"padding":4,"border":{"type":"rounded","radius":4,"width":1},"colors":{"background":"#C51B233A","hover_background":"#E42A3555","disabled_background":"#7D161B2B","border":"#FF5C6689","text":"#FFF0EDFF","disabled_text":"#FF777E9B","accent":"#FFA98AFF"}}
+{
+  "extends": "proportionality:scale_studio",
+  "tokens": {
+    "spacing": { "panel": 4 },
+    "surface": "#C51B233A",
+    "surface_hover": "#E42A3555",
+    "surface_disabled": "#7D161B2B",
+    "border": "#FF5C6689",
+    "text": "#FFF0EDFF",
+    "text_muted": "#FF777E9B",
+    "accent": "#FFA98AFF",
+    "accent_hover": "#FFFFB99F",
+    "focus": "#FFFFD7BD"
+  },
+  "padding": "$spacing.panel",
+  "border": { "type": "rounded", "radius": 4, "width": 1 },
+  "colors": {
+    "background": "$surface", "hover_background": "$surface_hover", "disabled_background": "$surface_disabled",
+    "border": "$border", "text": "$text", "disabled_text": "$text_muted", "accent": "$accent"
+  },
+  "components": {
+    "button": {
+      "states": {
+        "focused": { "border": "$focus" },
+        "disabled": { "disabled_text": "$text_muted" }
+      },
+      "variants": {
+        "default": { "background": "$surface" },
+        "primary": {
+          "background": "$accent",
+          "hover_background": "$accent_hover",
+          "text": "#FFFFFFFF",
+          "states": {
+            "hover": { "hover_background": "$accent_hover" },
+            "focused": { "border": "$focus" }
+          }
+        }
+      }
+    },
+    "input": { "states": { "focused": { "border": "$focus" } } },
+    "slider": { "states": { "focused": { "accent": "$accent_hover" } } },
+    "tab_bar": {
+      "states": {
+        "selected": { "selected_background": "$accent" },
+        "hover": { "hover_background": "$surface_hover" }
+      }
+    },
+    "suggestion_list": {
+      "states": {
+        "hover": { "hover_background": "$surface_hover" },
+        "focused": { "border": "$focus" }
+      }
+    }
+  }
+}

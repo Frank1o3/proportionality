@@ -8,11 +8,11 @@
 		"Frank1o3"
 	],
 	"contact": {
-		"homepage": "https://modrinth.com/mod/proportionality/",
+		"homepage": "https://github.com/Frank1o3/Proportionality",
 		"sources": "https://github.com/Frank1o3/Proportionality",
 		"issues": "https://github.com/Frank1o3/Proportionality/issues"
 	},
-	"license": "MIT",
+	"license": "BSD 3-Clause",
 	"icon": "assets/proportionality/icon.png",
 	"environment": "*",
 	"entrypoints": {

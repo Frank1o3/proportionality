@@ -1,1 +1,21 @@
-{"padding":5,"border":{"type":"rounded","radius":5,"width":1},"colors":{"background":"#E18D5FE0","hover_background":"#FFAE7AFF","disabled_background":"#805A447E","border":"#FFF0D5FF","text":"#FFFFFFFF","disabled_text":"#FFC2B5D4","accent":"#FFFFFFFF"}}
+{
+  "extends": "proportionality:control",
+  "tokens": {
+    "spacing": { "panel": 5 },
+    "surface": "#E18D5FE0",
+    "surface_hover": "#FFAE7AFF",
+    "surface_disabled": "#805A447E",
+    "border": "#FFF0D5FF",
+    "text": "#FFFFFFFF",
+    "text_muted": "#FFC2B5D4",
+    "accent": "#FFFFFFFF",
+    "accent_hover": "#FFE7DFFF",
+    "focus": "#FFFFFFFF"
+  },
+  "padding": "$spacing.panel",
+  "border": { "type": "rounded", "radius": 5, "width": 1 },
+  "colors": {
+    "background": "$surface", "hover_background": "$surface_hover", "disabled_background": "$surface_disabled",
+    "border": "$border", "text": "$text", "disabled_text": "$text_muted", "accent": "$accent"
+  }
+}

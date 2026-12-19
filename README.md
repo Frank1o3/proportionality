@@ -11,15 +11,15 @@ Proportionality lets players change their size while adjusting selected attribut
 
 ## Requirements
 
-- Minecraft 26.3
+- Minecraft 26.4.1
 - Fabric Loader 0.20.1 or newer
 - Fabric API
 - Java 25 or newer
-- [FranklyLib 1.3.0 or newer](https://modrinth.com/mod/franklylib) ([GitHub releases](https://github.com/Frank1o3/franklylib/releases))
+- [FranklyLib 1.3.4 or newer](https://github.com/Frank1o3/franklylib/releases)
 
 ## Installation
 
-Install Fabric Loader and Fabric API for Minecraft 26.3. On a server, install Proportionality and FranklyLib on the server. Clients also need both mods to use the scale screen. Download both `.jar` files from Modrinth or GitHub Releases and place them in the instance's `mods` folder.
+Install Fabric Loader and Fabric API for Minecraft 26.4.1. Proportionality 1.2.4 requires FranklyLib 1.3.4. On a server, install Proportionality and FranklyLib on the server. Clients also need both mods to use the scale screen. Download both `.jar` files from [Proportionality Releases](https://github.com/Frank1o3/Proportionality/releases) and [FranklyLib Releases](https://github.com/Frank1o3/franklylib/releases) and place them in the instance's `mods` folder.
 
 ## Using Proportionality
 
@@ -33,8 +33,8 @@ See the [server configuration guide](https://github.com/Frank1o3/Proportionality
 
 ## Optional companion mod
 
-[AttributeFix](https://modrinth.com/mod/attributefix) is optional. It can remove vanilla attribute limits that otherwise restrict how small some scaled attributes can become.
+AttributeFix is optional. It can remove vanilla attribute limits that otherwise restrict how small some scaled attributes can become.
 
 ## License
 
-Proportionality is licensed under the [MIT License](https://github.com/Frank1o3/Proportionality/blob/main/LICENSE).
+Proportionality is licensed under the [BSD 3-Clause License](https://github.com/Frank1o3/Proportionality/blob/main/LICENSE).
